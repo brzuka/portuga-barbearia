@@ -2,3 +2,8 @@
   publish = "."
   functions = "netlify/functions"
 
+[[redirects]]
+  from = "/barbeiro"
+  to = "/barbeiro.html"
+  status = 200
+
