@@ -24,6 +24,8 @@ Depois, faça um novo deploy para aplicar as variáveis. O Netlify disponibiliza
 
 Abra diretamente `/barbeiro.html` no endereço do site. A página de bloqueios fica fora do agendamento público e não tem link visível para clientes. Informe `BARBER_ADMIN_SECRET`, escolha a data, selecione um horário ou o dia inteiro e toque em **Bloquear**. Use **Desbloquear** para liberar os bloqueios manuais. Reservas já existentes não são apagadas quando o dia é bloqueado.
 
+O painel também lista as reservas por horário. Use **Cancelar** para remover uma reserva e liberar aquele horário. A tabela atual guarda somente data, horário e situação; por isso o painel ainda não mostra nome do cliente ou serviços escolhidos.
+
 O endereço separado ajuda a manter o painel fora da navegação dos clientes, mas não substitui a chave secreta. A função do servidor exige `BARBER_ADMIN_SECRET` para alterar a agenda compartilhada.
 
 As reservas e bloqueios são guardados na mesma tabela com uma chave única por data e horário. Se duas pessoas tentarem reservar o mesmo horário ao mesmo tempo, o banco aceita apenas uma.
