@@ -17,3 +17,12 @@ alter table public.portuga_slots add constraint portuga_slots_appointment_time_c
 alter table public.portuga_slots enable row level security;
 revoke all on public.portuga_slots from anon, authenticated;
 grant all on public.portuga_slots to service_role;
+
+create table if not exists public.portuga_service_blocks (
+  service_name text primary key,
+  created_at timestamptz not null default now()
+);
+
+alter table public.portuga_service_blocks enable row level security;
+revoke all on public.portuga_service_blocks from anon, authenticated;
+grant all on public.portuga_service_blocks to service_role;
