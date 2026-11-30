@@ -2,9 +2,14 @@ create table if not exists public.portuga_slots (
   appointment_date date not null,
   appointment_time text not null,
   slot_type text not null check (slot_type in ('booking','blocked')),
+  customer_name text,
+  services text[] not null default '{}'::text[],
   created_at timestamptz not null default now(),
   primary key (appointment_date, appointment_time)
 );
+
+alter table public.portuga_slots add column if not exists customer_name text;
+alter table public.portuga_slots add column if not exists services text[] not null default '{}'::text[];
 
 alter table public.portuga_slots drop constraint if exists portuga_slots_appointment_time_check;
 alter table public.portuga_slots add constraint portuga_slots_appointment_time_check

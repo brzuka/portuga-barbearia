@@ -24,7 +24,7 @@ export default async (request) => {
   if (request.method === "GET") {
     const date = new URL(request.url).searchParams.get("date");
     if (!validDate(date)) return json({ error: "Escolha uma data válida." }, 400);
-    const query = new URLSearchParams({ appointment_date: `eq.${date}`, slot_type: "eq.booking", select: "appointment_date,appointment_time,slot_type", order: "appointment_time.asc" });
+    const query = new URLSearchParams({ appointment_date: `eq.${date}`, slot_type: "eq.booking", select: "appointment_date,appointment_time,slot_type,customer_name,services", order: "appointment_time.asc" });
     const result = await dbRequest(`portuga_slots?${query}`);
     if (!result.ok) return json({ error: "Não foi possível carregar os agendamentos." }, 503);
     const servicesResult = await dbRequest("portuga_service_blocks?select=service_name&order=service_name.asc");
