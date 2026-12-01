@@ -14,7 +14,9 @@ export default async (request) => {
   try { body = await request.json(); } catch { return json({ error: "Invalid request" }, 400); }
   const { date, time, name, services } = body || {};
   const customerName = typeof name === "string" ? name.trim().replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 60) : "";
-  if (!validDate(date) || !validTime(time) || new Date(`${date}T00:00:00Z`).getUTCDay() === 0
+  const isSunday = validDate(date) && new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
+  const sundayAllowed = /^2026-12-(1[3-9]|2\d|3[01])$/.test(date || "");
+  if (!validDate(date) || !validTime(time) || (isSunday && !sundayAllowed)
     || !customerName || !Array.isArray(services) || !services.length
     || services.some((service) => !SERVICE_NAMES.includes(service))) {
     return json({ error: "Informe seu nome e selecione serviços, data e horário válidos." }, 400);
